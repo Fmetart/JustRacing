@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/*.zip
+test/*.png
+test/*.jpg
+*.blend1
+__pycache__/
+.env
+.env.*

@@ -1,0 +1,15 @@
+{
+  "name": "nightrun",
+  "version": "1.0.0",
+  "description": "NightRun | a procedural Tokyo night racer",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node test/drive.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "private": true
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NightRun — Tokyo</title><style>/*STYLE*/</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="brand" viewBox="0 0 57 31"><path d="M0 30 15 1H24L9 30ZM14 30 29 1H39L44 12 50 1H57L42 30 35 14 27 30Z"/></symbol>
+ <symbol id="flag" viewBox="0 0 32 32"><path d="M7 3h3L5 30H2zm4 1h18l-3 16H8Z"/><path fill="#191d21" d="M11 4h6l-1 5.33h-6zm5 5.33h6l-1 5.34h-6zm7-5.33h6l-1 5.33h-6zm-2 10.67h6L26 20h-6zm-12 0h6L14 20H8Z"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></symbol>
+ <symbol id="rain" viewBox="0 0 28 26"><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 16A5 5 0 0 1 6 6a7.3 7.3 0 0 1 14.2 1.7 4.3 4.3 0 0 1 1.5 8.5M11 15l-2 4m7-4-3.8 8m7.8-4-2 4"/></g></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M20.5 15.6a9 9 0 0 1-12-12 9 9 0 1 0 12 12Z"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m15 9 6 6m0-6-6 6"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M6 3h6l8 9-8 9H6l8-9z"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 6h5l2-3h6l2 3h5v14H2ZM12 17a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9"/></symbol>
+</svg>
+<canvas id="game" tabindex="0" aria-label="NightRun driving game"></canvas>
+<div id="loading"><div class="logo"><svg><use href="#brand"/></svg>NIGHTRUN</div><div class="bar"></div><div id="loadingStatus">ENTERING TOKYO</div></div>
+<div id="hud" hidden>
+ <header><div class="logo"><svg><use href="#brand"/></svg>NIGHTRUN</div><span class="divider"></span><b id="mode">FREE ROAM</b></header>
+ <nav>
+  <button id="weather" title="Weather · T" aria-label="Change weather"><svg><use id="weatherIcon" href="#rain"/></svg><span id="clock">22:48</span></button><span class="divider"></span>
+  <button id="audio" class="square" aria-label="Toggle sound" title="Sound · M"><svg><use id="audioIcon" href="#mute"/></svg></button><button id="pauseBtn" aria-label="Pause game" class="square" title="Pause · Esc"><svg><use href="#pause"/></svg></button>
+ </nav>
+ <button id="event"><div class="flag"><svg><use href="#flag"/></svg></div><div class="eventbody"><strong id="courseName">Shinjuku Sprint</strong><div><kbd>ENTER</kbd> Start race</div></div></button>
+ <div id="timing" hidden><div><span>POSITION</span><strong id="rank"></strong></div><div><span>CHECKPOINT</span><strong id="gates"></strong></div><div><span>TIME</span><strong id="elapsed"></strong></div></div>
+ <div id="navigation" hidden><div id="arrow"></div><div id="direction"></div></div>
+ <div id="mapBlock"><button id="mapBtn" title="Route map · Tab" aria-label="Open route map"><canvas id="map" width="480" height="480"></canvas></button><div class="area"><svg><use href="#pin"/></svg><span id="zone">SHINJUKU</span></div></div>
+ <div id="tacho"><canvas id="dial" width="680" height="544"></canvas><div id="gear">N</div><div id="speed"></div><div id="unit">KM/H</div><div class="traction"><span id="abs">ABS</span><span id="tcs">TCS</span></div></div>
+ <div id="hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span><span><kbd>SPACE</kbd> Handbrake</span><button id="camBtn"><kbd>C</kbd> Camera</button><button id="garageBtn"><kbd>G</kbd> Garage</button></div>
+ <div id="notice" hidden></div><div id="combo" hidden></div>
+ <div id="touch"><div><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button></div><div><button data-key="Space">DRIFT</button><button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></div></div>
+</div>
+<div id="overlay" hidden><section id="panel"></section></div>
+<script>/*SCRIPT*/</script></body></html>

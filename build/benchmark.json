@@ -1,0 +1,20 @@
+{
+  "backend": "WebGPU",
+  "fps": 185,
+  "scale": 1,
+  "course": "Shinjuku Sprint",
+  "checkpoints": 5,
+  "position": 3,
+  "clock": 49.84166666666448,
+  "frames": 9162,
+  "seconds": 49.8299,
+  "meanFPS": 183.8655104666074,
+  "medianMs": 5,
+  "p95Ms": 10,
+  "p99Ms": 10.700000000004366,
+  "slowFrames": 18,
+  "minimumScale": 1,
+  "browser": "158.0.8127.109",
+  "resolution": "1920 x 1080",
+  "errors": []
+}
