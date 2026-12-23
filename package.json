@@ -4,12 +4,17 @@
   "description": "NightRun | a procedural Tokyo night racer",
   "scripts": {
     "build": "node tools/build.cjs",
-    "test": "node test/drive.mjs"
+    "test": "node test/drive.mjs",
+    "build:site": "node tools/site.cjs"
   },
   "type": "module",
   "dependencies": {
     "esbuild": "^0.28.2",
     "three": "^0.188.0"
   },
-  "private": true
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fmetart/JustRacing.git"
+  }
 }

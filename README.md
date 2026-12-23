@@ -1,6 +1,12 @@
-# NightRun — Tokyo
+# JustRacing · NightRun — Tokyo
 
-NightRun is an original, offline racing prototype for a desktop browser. It opens in free roam. Double-click **build/NightRun.html** in File Explorer, or drag it into Chrome or Edge with hardware acceleration enabled. The entire game is in that file. No web server, account or installation is required. If an embedded preview only shows source or a blank screen, open the file in the external browser.
+**[Play in your browser](https://fmetart.github.io/JustRacing/)** · [WebGL 2 mode](https://fmetart.github.io/JustRacing/?gl=1) · [Offline game](build/NightRun.html)
+
+Drive the Kaito R or Nami S through neon-lit streets, or race three rivals across Shinjuku, Ginza and Kanda. The game opens in free roam. Press **W** to drive, **Enter** to race or **G** for the garage.
+
+[![NightRun: a silver coupe beneath the neon storefronts of Tokyo](build/NightRun.jpg)](https://fmetart.github.io/JustRacing/)
+
+Use a desktop browser with hardware acceleration enabled. The online version requires no account or installation. To play offline, download `build/NightRun.html` and open it in Chrome or Edge. The entire offline game is in that file.
 
 ## Start driving
 
@@ -35,3 +41,12 @@ The checked-in model folder is sufficient for a normal rebuild. For optional art
 `npm test` runs handling checks and drives all three courses using steering, throttle and brake inputs. For the full browser benchmark, install Python Playwright and Google Chrome, then run `python tools/benchmark.py`. This runs a real-time Shinjuku Sprint, records the frame intervals and checks race completion, returning to free roam, the garage and second event selection. `python tools/see.py gl=1` is a forced WebGL 2 smoke test. Test mode exposes diagnostic handles via the `?test` query string.
 
 The supplied benchmark JSON records a 1920 × 1080 headless Chrome run on an NVIDIA GeForce RTX 4080 SUPER. Values are browser animation callbacks, not measured monitor presentation times, and exclude initial loading and countdown. Performance will vary with hardware and browser. The build can reduce internal resolution on slower hardware. Press F to check a live session.
+
+## GitHub Pages
+
+`main` contains the source, Blender files, driving tests and standalone game. GitHub Pages serves the root of the separate `gh-pages` branch. Changes to `main` alone do not change the public game.
+
+1. For a fresh developer checkout, run `npm ci`. Use `npm run build:site` for the static site instead of the single-file offline build. The site is generated under `dist/` with relative URLs and individually cacheable game assets.
+2. To verify it, run `python tools/verify_site.py` with Python Playwright and Chrome installed. The test starts a temporary local HTTP server at the same path as the online game. It loads the game, drives, starts a race, returns to free roam and switches cars.
+3. For a publishing checkout, use `git worktree add dist gh-pages` before the first site build. Keep this worktree current, run the game and site tests, then commit and push the reviewed website files from that worktree to `gh-pages`. Only `index.html`, `.nojekyll` and `assets/` belong in that branch.
+4. Once the [Pages deployment](https://github.com/Fmetart/JustRacing/actions) finishes, run `python tools/verify_site.py --live` to test the published game and `python tools/verify_site.py --live --gl` to check the fallback renderer.
